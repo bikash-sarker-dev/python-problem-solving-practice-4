@@ -3,9 +3,9 @@
 class Student:
     def __init__(self, name, student_id, email, age, department):
         self.name = name
-        self.student_id = student_id,
-        self.__email = email,
-        self.age = age,
+        self.student_id = student_id
+        self.__email = email
+        self.age = age
         self.department = department
         self.mark = []
 
@@ -21,9 +21,41 @@ class Student:
         print(f"Age: {self.age}")
         print(f"Department: {self.department}")
 
-    def calculate_result(self):
+    def calculate_result(self, *marks):
+        if marks:
+            self.mark = list(marks)
 
+        if not self.mark:
+            return "No mark available"
+
+        total = sum(self.mark)
+        average = total / len(self.mark)
+
+        if average >= 80:
+            grade = "A+"
+        elif average >= 70:
+            grade = "A-"
+        elif average >= 60:
+            grade = "B"
+        elif average >= 50:
+            grade = "C"
+        elif average >= 40:
+            grade = "D"
+        else:
+            grade = "F"
+
+        return {
+            "total": total,
+            "average": round(average, 2),
+            "grade": grade,
+        }
+
+    def get_student_type(self):
+        return "The Good Student"
 
 
 s1 = Student("Rahim", "S101", "rahim@gmail.com", 20, "CSE")
 s1.display_info()
+result = s1.calculate_result()
+print(result)
+print(s1.get_student_type())
