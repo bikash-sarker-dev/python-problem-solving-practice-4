@@ -54,11 +54,7 @@ class Student:
         return "The Good Student"
 
 
-s1 = Student("Rahim", "S101", "rahim@gmail.com", 20, "CSE")
-s1.display_info()
-result = s1.calculate_result()
-print(result)
-print(s1.get_student_type())
+
 
 
 class UndergraduateStudent(Student):
@@ -72,4 +68,30 @@ class UndergraduateStudent(Student):
     def display_info(self):
         super().display_info()
         print(f"Semester: {self.semester}")
+
+
+class GraduateStudent(Student):
+    def __init__(self, name, student_id, email, age, department, research_topic):
+        super().__init__(name, student_id, email, age, department)
+        self.research_topic = research_topic
+
+    def get_student_type(self): # Overriding method
+        return "The Best Student"
+
+    def display_info(self):
+        super().display_info()
+        print(f"Research topic: {self.research_topic}")
     
+
+
+s1 = Student("Rahim", "S101", "rahim@gmail.com", 20, "CSE")
+s2 = UndergraduateStudent("Karim", "S102", "karim@gmail.com", 21, "CSE", "5th")
+s3 = GraduateStudent(
+    "Sakib", "S103", "sakib@gmail.com", 25, "EEE",
+    "Artificial Intelligence"
+)
+s3.display_info()
+result = s3.calculate_result(89,54,67,98)
+print(result)
+print(s3.get_student_type())
+
