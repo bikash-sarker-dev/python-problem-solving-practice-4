@@ -90,8 +90,26 @@ s3 = GraduateStudent(
     "Sakib", "S103", "sakib@gmail.com", 25, "EEE",
     "Artificial Intelligence"
 )
-s3.display_info()
-result = s3.calculate_result(89,54,67,98)
+
+print("===========Rahim student ================")
+s1.display_info()
+result = s1.calculate_result(40,47,67,98)
 print(result)
+print(s1.get_email())
+print(s1.get_student_type())
+
+
+print("===========Karim student ================")
+s2.display_info()
+result = s2.calculate_result(89,54,67,98)
+print(result)
+print(s2.get_email())
+print(s2.get_student_type())
+
+print("===========Sakib student ================")
+s3.display_info()
+result = s3.calculate_result(89,54,67,98,87)
+print(result)
+print(s3.get_email())
 print(s3.get_student_type())
 
