@@ -59,3 +59,17 @@ s1.display_info()
 result = s1.calculate_result()
 print(result)
 print(s1.get_student_type())
+
+
+class UndergraduateStudent(Student):
+    def __init__(self,name,student_id, email, age, department, semester):
+        super().__init__(name, student_id, email, age, department)
+        self.semester = semester
+
+    def get_student_type(self): # Overriding method
+        return "Undergraduate Student"
+
+    def display_info(self):
+        super().display_info()
+        print(f"Semester: {self.semester}")
+    
